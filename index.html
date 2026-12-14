@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كتاب الماء — معجم طبي عربي تفاعلي</title>
+<meta name="description" content="تطبيق تفاعلي لمعجم «كتاب الماء» لابن الذهبي الأزدي: تصفّح ٢٥٣٧ مادة، تصنيف علمي للمحتوى والمصطلحات، أمراض الكتاب وعلاجاتها، بحث ذكي وبطاقات مراجعة، ويعمل دون اتصال.">
+<meta name="theme-color" content="#0c3f3a">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كتاب الماء">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('kitabAlMa.lang') === 'fr') {
+      document.documentElement.lang = 'fr';
+      document.documentElement.dir = 'ltr';
+      document.documentElement.classList.add('lang-fr');
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+
+<div class="offline-bar" id="offlineBar" hidden>
+  <span class="dot"></span>
+  أنت تعمل دون اتصال — النسخة المحفوظة من الكتاب متاحة بالكامل
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="كتاب الماء — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" class="brand-svg">
+          <path d="M24 5c6.4 7.4 11 13.5 11 19.3A11 11 0 0 1 13 24.3C13 18.5 17.6 12.4 24 5z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M24 17v20M24 21c-4.2-1.8-7.3-1.5-9.5.4v12.8c2.2-1.9 5.3-2.2 9.5-.4 4.2-1.8 7.3-1.5 9.5.4V21.4c-2.2-1.9-5.3-2.2-9.5-.4z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>كتاب الماء</strong>
+        <small>ابن الذهبي الأزدي</small>
+      </span>
+    </a>
+
+    <nav class="mainnav" id="mainnav" aria-label="التنقل الرئيسي">
+      <a href="#/" data-nav="home">الرئيسية</a>
+      <a href="#/browse" data-nav="browse">تصفّح</a>
+      <a href="#/categories" data-nav="categories">التصنيف</a>
+      <a href="#/diseases" data-nav="diseases">الأمراض</a>
+      <a href="#/search" data-nav="search">بحث</a>
+      <a href="#/cards" data-nav="cards">بطاقات</a>
+      <a href="#/favorites" data-nav="favorites">المفضلة</a>
+      <a href="#/about" data-nav="about">حول</a>
+    </nav>
+
+    <div class="topbar-tools">
+      <button class="icon-btn lang-btn" id="langBtn" data-action="lang" title="التبديل إلى الفرنسية" aria-label="التبديل إلى الفرنسية">FR</button>
+      <button class="icon-btn" id="shareBtn" data-action="share-app" title="مشاركة التطبيق" aria-label="مشاركة التطبيق">
+        <svg class="ico"><use href="#i-share"/></svg>
+      </button>
+      <button class="icon-btn" id="installBtn" data-action="install" title="تثبيت التطبيق" aria-label="تثبيت التطبيق">
+        <svg class="ico"><use href="#i-install"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" data-action="theme" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي">
+        <svg class="ico" id="themeIcon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="main" tabindex="-1">
+  <div id="view" class="view"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-mark">✦</span>
+      <div>
+        <strong>كتاب الماء</strong> — معجم طبي عربي لابن الذهبي الأزدي (ت ٤٦٦ هـ)
+      </div>
+    </div>
+    <p class="footer-note">
+      عرض تراثي معرفي لا يُعدّ مرجعًا طبيًا حديثًا. النص المحقّق من
+      <a href="https://books.rafed.net/view/2923" target="_blank" rel="noopener">مكتبة رافد</a>.
+    </p>
+    <div class="footer-links">
+      <a href="#/about">عن التطبيق ومنهج التصنيف</a>
+      <span aria-hidden="true">·</span>
+      <a href="#/search">بحث في الكتاب</a>
+      <span aria-hidden="true">·</span>
+      <button class="linklike" data-action="top">أعلى الصفحة</button>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-actions" aria-label="إجراءات سريعة">
+  <button class="mobile-action" data-action="install" title="تثبيت التطبيق" aria-label="تثبيت التطبيق">
+    <svg class="ico"><use href="#i-install"/></svg>
+  </button>
+  <button class="mobile-action" data-action="share-app" title="مشاركة التطبيق" aria-label="مشاركة التطبيق">
+    <svg class="ico"><use href="#i-share"/></svg>
+  </button>
+</div>
+
+<div class="pagenav" aria-label="التنقل بين الصفحات">
+  <button class="page-btn" id="backBtn" data-action="back" title="الصفحة السابقة" aria-label="الصفحة السابقة">
+    <svg class="ico"><use href="#i-prev"/></svg>
+  </button>
+  <button class="page-btn" id="fwdBtn" data-action="forward" title="الصفحة التالية" aria-label="الصفحة التالية" disabled>
+    <svg class="ico"><use href="#i-next"/></svg>
+  </button>
+</div>
+
+<nav class="bottomnav" aria-label="التنقل السفلي">
+  <a href="#/" data-nav="home"><svg class="ico"><use href="#i-home"/></svg><span>الرئيسية</span></a>
+  <a href="#/browse" data-nav="browse"><svg class="ico"><use href="#i-book"/></svg><span>تصفّح</span></a>
+  <a href="#/search" data-nav="search"><svg class="ico"><use href="#i-search"/></svg><span>بحث</span></a>
+  <a href="#/diseases" data-nav="diseases"><svg class="ico"><use href="#i-pulse"/></svg><span>الأمراض</span></a>
+  <a href="#/favorites" data-nav="favorites"><svg class="ico"><use href="#i-heart"/></svg><span>المفضلة</span></a>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.6 9.7V20h12.8V9.7"/><path d="M10 20v-5.4h4V20"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.4c2.6-1.3 5.3-1.3 8 0 2.7-1.3 5.4-1.3 8 0v13.2c-2.6-1.3-5.3-1.3-8 0-2.7-1.3-5.4-1.3-8 0z"/><path d="M12 5.4v13.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h3.6l2.1-5.6 4.1 11.2 2.2-5.6H21"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-7.2-9.2A4.1 4.1 0 0 1 12 7.9a4.1 4.1 0 0 1 7.2 2.9C19.2 15.6 12 20 12 20z"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3.5" y="7" width="12" height="14" rx="2"/><path d="M8.5 4.5h9a2 2 0 0 1 2 2v11"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 11v5.2"/><path d="M12 7.8h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.6 8.6 0 1 0 20 14.2z"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3.5v10.7"/><path d="m7.4 10 4.6 4.6L16.6 10"/><path d="M4.5 19.8h15"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6.5 9.3 5.5 5.4 5.5-5.4"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m14.2 5.5-6.4 6.5 6.4 6.5"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m9.8 5.5 6.4 6.5-6.4 6.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5h-9a2 2 0 0 0-2 2v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.7 4.6L19.5 6.6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.9 4.6 2 5.7 6.5 6.5-4.5.9-5.6 2-6.5 6.5-.9-4.5-2-5.6-6.5-6.5 4.5-.8 5.6-1.9 6.5-6.5z"/><path d="M18.5 14.5c.4 2 .9 2.5 2.9 2.9-2 .4-2.5.9-2.9 2.9-.4-2-.9-2.5-2.9-2.9 2-.4 2.5-.9 2.9-2.9z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.2c4.6 0 5 10 9.6 10H20"/><path d="m17 14 3 3-3 3"/><path d="M4 17h3.2c1.6 0 2.8-1.2 3.9-2.7"/><path d="M13 9.7C14.1 8.2 15.3 7 16.8 7H20"/><path d="m17 4 3 3-3 3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5V9h-4.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2 18.5 12 8 18.8z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16l-6.2 7.2V19l-3.6-1.8v-4z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11v16L12 17l-5.5 3.5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="m8.2 10.9 7.6-3.8M8.2 13.1l7.6 3.8"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10"/><path d="M19.5 4.5 11 13"/><path d="M18.5 14v5.5h-14v-14H10"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 6.5C6.7 7.5 5 9.7 5 13v4.5h5V12H7.4c.2-1.7 1.1-2.9 3-3.6z"/><path d="M19 6.5c-2.8 1-4.5 3.2-4.5 6.5v4.5h5V12h-2.6c.2-1.7 1.1-2.9 3-3.6z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10.5 4 4.5 9 4.5 16c0 2.1 1 4 2 4 6.5 0 13.5-4 13.5-16z"/><path d="M6.5 18C9 13 13 9 17 7"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c4.2 5 7 8.8 7 12.3a7 7 0 0 1-14 0c0-3.5 2.8-7.3 7-12.3z"/><path d="M9.2 15.2a3 3 0 0 0 2.6 2.6"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4.5h10l4 5.5-9 9.5L3 10z"/><path d="M3 10h18M9.5 4.5 12 10l2.5-5.5M12 10v9.5"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="7" cy="9.2" rx="2.1" ry="2.7"/><ellipse cx="12" cy="7.4" rx="2.1" ry="2.8"/><ellipse cx="17" cy="9.2" rx="2.1" ry="2.7"/><path d="M6.3 15.6c0-2.8 2.5-5 5.7-5s5.7 2.2 5.7 5c0 2-1.8 3.4-3.7 2.8-1.3-.4-2.7-.4-4 0-1.9.6-3.7-.8-3.7-2.8z"/></symbol>
+  <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.8"/><path d="M12 9v6.5M7 12.2l5 .8 5-.8M12 15.5 8.5 21M12 15.5l3.5 5.5"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.2 9.2a2.3 2.3 0 0 1-3.3-3.3z"/><path d="M5.2 3.8l3.6 3.6M3.8 5.2l3.6 3.6"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v5L5.2 18a2 2 0 0 0 1.8 2.8h10a2 2 0 0 0 1.8-2.8L13.5 8.5v-5"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-letters" viewBox="0 0 24 24"><path d="M4 19 9.2 5l5.2 14M6.2 14h6"/><path d="M16.5 10h3.5v9h-3.5z"/></symbol>
+  <symbol id="i-heartHand" viewBox="0 0 24 24"><path d="M12 15.6S6.7 12.4 6.7 8.9A3 3 0 0 1 12 7a3 3 0 0 1 5.3 1.9c0 3.5-5.3 6.7-5.3 6.7z"/><path d="M4 18.5c2.3-1.4 4.4-1.4 6.6 0 2.2 1.4 4.3 1.4 6.5 0 1.4-.9 2.4-.9 3.4-.3"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11h17c0 4.8-3.8 7.8-8.5 7.8S3.5 15.8 3.5 11z"/><path d="M8 8.5c0-1.5 1-2 2-3M12 8.2c0-1.7 1.2-2.3 2.2-3.6"/><path d="M8.5 21h7"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M10 13.6V6.2a2 2 0 1 1 4 0v7.4a4.2 4.2 0 1 1-4 0z"/><path d="M12 10v7"/></symbol>
+  <symbol id="i-lungs" viewBox="0 0 24 24"><path d="M12 4v8"/><path d="M12 9c-1.5-2-4.5-2.6-6 .2-1.4 2.6-2 5.4-2 7.7 0 1.6 1 2.6 2.6 2.4 2.7-.3 5.4-2.4 5.4-5.6z"/><path d="M12 9c1.5-2 4.5-2.6 6 .2 1.4 2.6 2 5.4 2 7.7 0 1.6-1 2.6-2.6 2.4-2.7-.3-5.4-2.4-5.4-5.6z"/></symbol>
+  <symbol id="i-stomach" viewBox="0 0 24 24"><path d="M9 3.5v3.2c0 3.4 2.3 4.4 5 6 3 1.7 4.7 3.6 4.7 6 0 2-1.9 3.6-4.4 3.6-4 0-7.5-3.4-7.5-8.1V8.5"/><path d="M6.8 8.5h4.5"/></symbol>
+  <symbol id="i-kidney" viewBox="0 0 24 24"><path d="M9.3 4.2c2.8 0 3.4 3 3.4 5.8 0 3.4-1.3 5.4-3.6 5.4-2.6 0-4.6-2.3-4.6-5.3 0-3.3 1.9-5.9 4.8-5.9z"/><path d="M14.7 19.8c-2.8 0-3.4-3-3.4-5.8 0-3.4 1.3-5.4 3.6-5.4 2.6 0 4.6 2.3 4.6 5.3 0 3.3-1.9 5.9-4.8 5.9z"/></symbol>
+  <symbol id="i-skin" viewBox="0 0 24 24"><path d="M7.5 11V5.2a1.7 1.7 0 0 1 3.4 0V4.6a1.7 1.7 0 0 1 3.4 0V6a1.7 1.7 0 0 1 3.4 0v5.5"/><path d="M17.7 10.5c2.3 0 3.2 2.6 1.8 4.6l-3.6 5c-1.4 2-4.6 2.1-6.2.3L5.3 15c-1.3-1.5-.7-3.8 1.3-4.2 1.1-.2 2 .2 2.8 1l1.2 1.3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6.2 6.5 12 6.5 21.2 12 21.2 12 17.8 17.5 12 17.5 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9.5a5 5 0 1 1 10 0c0 3-2.2 3.6-2.2 6.2 0 2.8-1.8 4.8-4.5 4.8-2 0-3.4-1-4.2-2.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.5.3c0 1.5-1.4 1.8-1.4 3.3"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5.2a3 3 0 0 0-5.6 1.1A3.1 3.1 0 0 0 4.2 11a3.2 3.2 0 0 0 1.4 5.1A3 3 0 0 0 9 20.5c1.4 0 2.5-.9 3-2.1V5.2z"/><path d="M12 5.2a3 3 0 0 1 5.6 1.1A3.1 3.1 0 0 1 19.8 11a3.2 3.2 0 0 1-1.4 5.1A3 3 0 0 1 15 20.5c-1.4 0-2.5-.9-3-2.1"/></symbol>
+  <symbol id="i-bone" viewBox="0 0 24 24"><path d="M8.4 9.2 15.2 16M6.3 7.1a2.5 2.5 0 1 1 2.9-2.9 2.6 2.6 0 0 1 2.1 2.1 2.5 2.5 0 1 1 0 3.5L9.8 8.3a2.5 2.5 0 0 1-3.5 0 2.6 2.6 0 0 1 0-1.2z"/><path d="M17.7 16.9a2.5 2.5 0 1 1-2.9 2.9 2.6 2.6 0 0 1-2.1-2.1 2.5 2.5 0 1 1 0-3.5l1.4 1.4a2.5 2.5 0 0 1 3.6.1 2.6 2.6 0 0 1 0 1.2z"/></symbol>
+  <symbol id="i-cells" viewBox="0 0 24 24"><circle cx="8" cy="8.5" r="3.2"/><circle cx="16" cy="9.5" r="2.4"/><circle cx="10.5" cy="16.5" r="3"/><circle cx="17.2" cy="16.8" r="2"/></symbol>
+  <symbol id="i-female" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.2"/><path d="M12 14.2V21M8.8 18h6.4"/></symbol>
+  <symbol id="i-venom" viewBox="0 0 24 24"><path d="M4.5 6.5c3.5-2 5 2 2.5 3.5-2.8 1.7-3 5.4 0 6.5 3 1.1 4-2.2 1.5-3.2"/><path d="M15 13.5c4.2-.5 5.5 2.8 3.2 4.8-1.8 1.6-4.6 1.2-5.8-.8-1.3-2.2-.5-4.6 1.8-5.8"/><circle cx="18.6" cy="16.8" r=".8"/></symbol>
+  <symbol id="i-bandage" viewBox="0 0 24 24"><rect x="3.2" y="8.7" width="17.6" height="6.6" rx="3.3" transform="rotate(-35 12 12)"/><path d="m9 9 6 6M11 12h.01M13 12h.01M12 11v.01M12 13v.01"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4.5h12v15H8a2 2 0 0 1-2-2z"/><path d="M6 17.5a2 2 0 0 1 2-2h10"/><path d="M9.5 8h5M9.5 11h3.5"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/></symbol>
+</svg>
+
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
