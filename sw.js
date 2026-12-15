@@ -1,10 +1,11 @@
 ﻿/* كتاب الماء — Service Worker */
-const VERSION = 'kitab-al-ma-v1.1.4';
+const VERSION = 'kitab-al-ma-v1.1.5';
 const CORE = [
  "./",
  "./index.html",
  "./style.css",
  "./i18n.js",
+ "./author.js",
  "./app.js",
  "./data.js",
  "./manifest.json",

@@ -23,6 +23,8 @@
     'المفضلة': 'Favoris',
     'حول': 'À propos',
     'عن التطبيق': 'À propos',
+    'سيرة المؤلف': 'Biographie de l’auteur',
+    'السيرة والنبذة': 'Biographie et notice',
     'تثبيت التطبيق': "Installer l'application",
     'تبديل الوضع الليلي': 'Basculer en mode sombre',
     'مشاركة التطبيق': "Partager l'application",
@@ -326,6 +328,7 @@
     'title.cards': ['بطاقات المراجعة — كتاب الماء', 'Fiches de révision — Kitāb al-Māʾ'],
     'title.quiz': ['الاختبار — كتاب الماء', 'Quiz — Kitāb al-Māʾ'],
     'title.about': ['عن التطبيق — كتاب الماء', 'À propos — Kitāb al-Māʾ'],
+    'title.author': ['المؤلف ابن الذهبي الأزدي — كتاب الماء', 'L’auteur Ibn al-Dhahabī al-Azdī — Kitāb al-Māʾ'],
     'title.notfound': ['الصفحة غير موجودة — كتاب الماء', 'Page introuvable — Kitāb al-Māʾ'],
 
     'home.heroSubTail': [' — يجمع بين الطب والعربية، ويرصد الأمراض والعلل وما يجب لها من علاجات وأدوية.', ' — unissant médecine et langue arabe, recensant maladies, maux et remèdes.'],

@@ -322,7 +322,7 @@
       '<div class="hero-kicker">' + t('معجم طبي عربي · القرن الخامس الهجري') + '</div>' +
       '<h1 class="hero-title">كتاب الماء</h1>' + heroOrn +
       '<p class="hero-sub">' + (isFr() ? esc(tf('home.heroSub')) : esc(meta.subtitle) + tf('home.heroSubTail')) + '</p>' +
-      '<div class="hero-author"><span>' + t('تأليف') + ' <b>' + esc(meta.authorShort) + '</b></span><span class="sep">•</span><span>' + tf('home.died', { d: isFr() ? num(parseInt(meta.died, 10) || 0) + ' H' : esc(meta.died) }) + '</span><span class="sep">•</span><span>' + t('تحقيق') + ' ' + esc(meta.editor) + '</span></div>' +
+      '<div class="hero-author"><span>' + t('تأليف') + ' <a class="hero-author-link" href="#/author"><b>' + esc(meta.authorShort) + '</b></a></span><span class="sep">•</span><span>' + tf('home.died', { d: isFr() ? num(parseInt(meta.died, 10) || 0) + ' H' : esc(meta.died) }) + '</span><span class="sep">•</span><span>' + t('تحقيق') + ' ' + esc(meta.editor) + '</span></div>' +
       '<div class="hero-actions"><a class="btn btn-gold" href="#/browse">' + ico('book') + ' ' + t('ابدأ التصفح') + '</a>' +
       '<a class="btn btn-light" href="#/diseases">' + ico('pulse') + ' ' + t('استكشف الأمراض') + '</a></div>' +
       '<div class="hero-vols">' + meta.volumes.map(function (v) {
@@ -1107,6 +1107,96 @@
     if (w) { w.innerHTML = quizHtml(); localize(w); }
   }
 
+  /* ---------- المؤلف ---------- */
+  function paintAuthor() {
+    var AU = window.KITAB_AUTHOR || {};
+    var a = isFr() ? AU.fr : AU.ar;
+    if (!a || !a.title) { paintNotFound(isFr() ? 'Le contenu de la page auteur est indisponible.' : 'محتوى صفحة المؤلف غير متاح.'); return; }
+    var s = D.stats;
+    var facts = a.facts.map(function (r) {
+      return '<tr><th>' + esc(r.k) + '</th><td>' + esc(r.v) + '</td></tr>';
+    }).join('');
+    var intro = a.intro.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var timeline = a.timeline.map(function (st) {
+      return '<div class="author-stop">' +
+        '<div class="author-when">' + esc(st.when) + '</div>' +
+        '<h3>' + esc(st.title) + ' <span class="author-place">· ' + esc(st.place) + '</span></h3>' +
+        '<p>' + esc(st.text) + '</p></div>';
+    }).join('');
+    var book = a.bookParagraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var features = a.bookFeatures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+    var quotes = a.quotes.map(function (q) {
+      return '<figure class="author-quote">' +
+        '<blockquote' + (q.original ? '' : ' class="ar"') + '>' + esc(q.text) + '</blockquote>' +
+        (q.original ? '<p class="author-quote-orig ar" lang="ar" dir="rtl">' + esc(q.original) + '</p>' : '') +
+        '<figcaption>' + esc(q.source) + '</figcaption></figure>';
+    }).join('');
+    var works = a.works.map(function (w) {
+      return '<div class="author-work"><h3>' + esc(w.title) + '</h3><p>' + esc(w.note) + '</p></div>';
+    }).join('');
+    var note = a.noteParagraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var sources = a.sources.map(function (src) {
+      return '<a class="source-item" href="' + esc(src.url) + '" target="_blank" rel="noopener">' + ico('external') +
+        '<span>' + esc(src.label) + '</span><span class="meta">' + esc(src.meta) + '</span></a>';
+    }).join('');
+    var bookStats = '<div class="author-book-stats">' +
+      '<div><b>' + num(s.entries) + '</b><span>' + esc(a.bookStats.entries) + '</span></div>' +
+      '<div><b>' + num(s.volumes) + '</b><span>' + esc(a.bookStats.volumes) + '</span></div>' +
+      '<div><b>' + num(s.pages) + '</b><span>' + esc(a.bookStats.pages) + '</span></div>' +
+      '<div><b>' + num(s.diseases) + '</b><span>' + esc(a.bookStats.diseases) + '</span></div>' +
+      '</div>';
+
+    var html = '<div class="container author-page">' +
+      '<section class="author-hero">' +
+        '<div class="author-medallion" aria-hidden="true">' + esc(a.monogram) + '</div>' +
+        '<div class="author-hero-body">' +
+          '<span class="eyebrow">' + esc(a.eyebrow) + '</span>' +
+          '<h1>' + esc(a.title) + '</h1>' +
+          '<p class="author-sub">' + esc(a.subtitle) + '</p>' +
+          '<p class="author-lead">' + esc(a.lead) + '</p>' +
+          '<div class="author-roles">' + a.roles.map(function (r) { return '<span class="author-role">' + esc(r) + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+      '</section>' +
+
+      '<div class="author-cols">' +
+        '<section class="about-card author-intro"><h2>' + esc(a.introTitle) + '</h2>' + intro + '</section>' +
+        '<aside class="about-card author-facts"><h2>' + esc(a.factsTitle) + '</h2><table class="info-table">' + facts + '</table></aside>' +
+      '</div>' +
+
+      '<section class="about-card author-section"><h2>' + esc(a.timelineTitle) + '</h2>' +
+        '<p class="author-note-line">' + ico('info') + ' ' + esc(a.timelineNote) + '</p>' +
+        '<div class="author-timeline">' + timeline + '</div></section>' +
+
+      '<section class="about-card author-section"><h2>' + esc(a.bookTitle) + '</h2>' +
+        '<p class="author-book-lead">' + esc(a.bookLead) + '</p>' +
+        '<div class="author-book-grid">' +
+          '<div class="author-book-text">' + book + '</div>' +
+          '<div class="author-book-side">' +
+            '<ul class="author-features">' + features + '</ul>' + bookStats +
+            '<div class="author-cta">' +
+              '<a class="btn btn-gold btn-sm" href="#/browse">' + ico('book') + ' ' + esc(a.browseCta) + '</a>' +
+              '<a class="btn btn-ghost btn-sm" href="#/about">' + ico('info') + ' ' + esc(a.aboutCta) + '</a>' +
+            '</div>' +
+          '</div>' +
+        '</div></section>' +
+
+      '<section class="about-card author-section"><h2>' + esc(a.quotesTitle) + '</h2>' +
+        '<div class="author-quotes">' + quotes + '</div></section>' +
+
+      '<div class="author-cols author-cols-even">' +
+        '<section class="about-card"><h2>' + esc(a.legacyTitle) + '</h2><p>' + esc(a.legacyText) + '</p></section>' +
+        '<section class="about-card"><h2>' + esc(a.worksTitle) + '</h2>' + works +
+          '<p class="small muted" style="margin-top:10px">' + esc(a.worksNote) + '</p></section>' +
+      '</div>' +
+
+      '<section class="about-card author-section author-doc-note"><h2>' + ico('info') + ' ' + esc(a.noteTitle) + '</h2>' + note + '</section>' +
+
+      '<section class="about-card author-section"><h2>' + esc(a.sourcesTitle) + '</h2>' +
+        '<p>' + esc(a.sourcesIntro) + '</p><div class="source-list author-sources">' + sources + '</div></section>' +
+      '</div>';
+    paint(html, 'author');
+  }
+
   /* ---------- حول التطبيق ---------- */
   function paintAbout() {
     var m = D.meta, s = D.stats;
@@ -1117,7 +1207,7 @@
       '<div class="about-card"><h2>الكتاب</h2><table class="info-table">' +
       '<tr><th>العنوان</th><td>' + esc(m.title) + '</td></tr>' +
       '<tr><th>الوصف</th><td>' + esc(m.subtitle) + '</td></tr>' +
-      '<tr><th>المؤلف</th><td>' + esc(m.author) + '</td></tr>' +
+      '<tr><th>المؤلف</th><td>' + esc(m.author) + ' — <a class="inline-link" href="#/author">' + t('السيرة والنبذة') + '</a></td></tr>' +
       '<tr><th>الوفاة</th><td>' + (isFr() ? num(parseInt(m.died, 10) || 0) + ' H' : esc(m.died)) + '</td></tr>' +
       '<tr><th>المحقّق</th><td>' + esc(m.editor) + '</td></tr>' +
       '<tr><th>الناشر</th><td>' + t('وزارة التراث القومي والثقافة — سلطنة عمان') + '</td></tr>' +
@@ -1227,6 +1317,7 @@
     else if (root === 'cards') { paintCards(); title = tf('title.cards'); }
     else if (root === 'quiz') { paintQuiz(); title = tf('title.quiz'); }
     else if (root === 'about') { paintAbout(); title = tf('title.about'); }
+    else if (root === 'author') { paintAuthor(); title = tf('title.author'); }
     else if (root === 'home' || root === '') { paintHome(); }
     else { paintNotFound('هذا المسار غير معروف.'); title = tf('title.notfound'); }
     document.title = title;
