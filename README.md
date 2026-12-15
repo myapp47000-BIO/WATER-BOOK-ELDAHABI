@@ -185,3 +185,4 @@ python build_data.py
   عناصر المحتوى العربي عبر محدّدات `skip`، فلا تتغيّر البيانات نفسها.
 - عند تعديل ملفات الواجهة غيّر `VERSION` في `sw.js` لتفعيل التخزين المؤقت الجديد
   (النسخة الحالية `kitab-al-ma-v1.1.5`) حتى لا يبقى `app.js` أو `i18n.js` أو `author.js` قديمًا.
+![Image Alt]( https://github.com/myapp47000-BIO/WATER-BOOK-ELDAHABI/blob/20c8fd6ff306d0edcc9434adcc4936241972cd37/Gemini_Generated_Image_y4r69ey4r69ey4r6.jpeg)
